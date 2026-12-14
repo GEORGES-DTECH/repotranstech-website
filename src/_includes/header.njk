@@ -1,85 +1,29 @@
 <header>
-  <nav class="navbar navbar-expand-lg fixed-top bg-info">
+  <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
     <div class="container">
-      <a
-        class="navbar-brand d-flex align-items-center gap-2 fw-semibold"
-        href="/"
-      >
-        <img
-          src="/images/logo.png"
-          alt="Repotrans logo"
-          width="32"
-          height="32"
-        />
-
-        <span class="text-primary fw-bold">Repotrans</span>
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="/images/logo.png" alt="Repotrans" width="38" height="38" />
+        <span>Repotrans</span>
       </a>
 
-      <button
-        class="navbar-toggler border-0 shadow-none"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNav"
-      >
-        <span class="navbar-toggler-icon text-primary"></span>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <hr class="my-3 opacity-25" />
-          <li class="nav-item">
-            <a class="nav-link fw-bold" href="/loan-management-system-pricing/">
-              Pricing
-            </a>
-          </li>
-          <hr class="my-3 opacity-25" />
-          <li class="nav-item">
-            <a class="nav-link fw-bold" href="/blog/"> Blog </a>
-          </li>
-          <hr class="my-3 opacity-25" />
-
+          <li class="nav-item"><a class="nav-link" href="/loan-management-system-pricing/">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="/blog/">Insights</a></li>
           <li class="nav-item dropdown">
-            <a
-              class="nav-link fw-bold dropdown-toggle"
-             
-              id="solutionsDropdown"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              Solutions
-            </a>
-
+            <button class="nav-link dropdown-toggle bg-transparent border-0" type="button" id="solutionsDropdown" data-bs-toggle="dropdown" aria-expanded="false">Solutions</button>
             <ul class="dropdown-menu" aria-labelledby="solutionsDropdown">
-              <li>
-                <a class="dropdown-item mb-3 text-secondary fs-2" href="/loan-management-system/">
-                  Loan Management System
-                </a>
-              </li>
-               <li>
-                <a class="dropdown-item mb-3 text-secondary fs-2" href="/mpesa-loan-management-system/">
-                  Mpesa integration
-                </a>
-              </li>
-               <li>
-                <a class="dropdown-item mb-3 text-secondary fs-2" href="/digital-lending-software-kenya/">
-                  Digital lenders
-                </a>
-              </li>
-                <li>
-                <a class="dropdown-item mb-3 text-secondary fs-2" href="/microfinance-software-kenya/">
-                  Microfinance institutions
-                </a>
-              </li>
-
-              
+              <li><a class="dropdown-item" href="/loan-management-system/">Loan management system</a></li>
+              <li><a class="dropdown-item" href="/mpesa-loan-management-system/">M-Pesa integration</a></li>
+              <li><a class="dropdown-item" href="/digital-lending-software-kenya/">Digital lenders</a></li>
+              <li><a class="dropdown-item" href="/microfinance-software-kenya/">Microfinance institutions</a></li>
             </ul>
           </li>
-
-          <hr class="my-3 opacity-25" />
-         <a class="btn btn-primary fw-bold w-100 w-sm-auto" href="/#request-demo">
-  Request For A Demo
-</a>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary fw-bold" href="/#request-demo">Request a demo</a></li>
         </ul>
       </div>
     </div>

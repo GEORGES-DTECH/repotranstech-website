@@ -4,11 +4,10 @@ changeFreq: daily
 ---
 
 <section >
-   <div class="hero text-white d-flex align-items-center article-hero">
-    <div class="container text-center">
-      <h1 class="fw-bold display-6 mb-0 text-primary">
-       {{ title }}
-      </h1>
+   <div class="hero hero--centered article-hero">
+    <div class="container">
+      <h1 class="fw-bold display-6 mb-3 text-primary">{{ title }}</h1>
+      {% if description %}<p class="mb-0 fs-2">{{ description }}</p>{% endif %}
     </div>
   </div>
 </section>
@@ -21,8 +20,12 @@ changeFreq: daily
           <img
             src="{{ image }}"
             class="w-100"
-            alt="Blog Image"
-            style="object-fit: cover; height: 250px"
+              alt="{{ title }}"
+            width="1200"
+            height="500"
+            loading="lazy"
+            decoding="async"
+            style="object-fit: cover; height: 300px"
           />
 
           <div class="article-content p-3">

@@ -16,6 +16,13 @@ module.exports = function(eleventyConfig) {
    
    
    })
+  eleventyConfig.addFilter("excerpt", (value, limit = 145) => {
+    const text = String(value || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    if (text.length <= limit) return text;
+    const excerpt = text.slice(0, limit + 1);
+    const wordBoundary = excerpt.lastIndexOf(" ");
+    return `${excerpt.slice(0, wordBoundary > 0 ? wordBoundary : limit).trimEnd()}…`;
+  });
   return {
    
     dir: {

@@ -3,12 +3,10 @@ title: How to Know Your Lending Business Has Outgrown Excel and Needs a Loan Man
 author: Repotrans admin
 date: 2026-06-01
 tags: ["post","featured"]
-image: /images/excel_vs_loan_management_system.webp
+image: /images/product/main-dashboard.jpg
 description: Discover the warning signs that your lending business has outgrown spreadsheets and why investing in a loan management system can improve efficiency, loan recovery, reporting, and business growth.
 layout: article.njk
 ---
-
-# How to Know Your Lending Business Has Outgrown Excel and Needs a Loan Management System
 
 For many microfinance institutions, SACCOs, digital lenders, and community lending groups, Excel is often the first tool used to manage loans.
 

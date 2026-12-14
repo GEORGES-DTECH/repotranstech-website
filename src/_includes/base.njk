@@ -31,20 +31,18 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2012967552800051&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-    {% if robots %}
-  <meta name="robots" content="{{ robots }}">
-   {% endif %}
     <title>{{ title | default('Loan Management System') }}</title>
    <!-- SEO Meta Tags -->
 <meta name="description" content="{{ description | default('Repotrans is a loan management system for SACCOs, microfinance institutions and lending businesses. Manage clients, loans, repayments and financial reports in one platform.') }}">
 
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{{ robots | default('index, follow') }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:title" content="{{ title | default('Repotrans | Loan Management System') }}">
 <meta property="og:description" content="{{ description | default('Simplify lending operations with Repotrans. Manage clients, loans, repayments and reports in one powerful platform.') }}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ page.url | url }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:site_name" content="Repotrans">
 
 </head>
@@ -82,35 +80,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
   const slider = document.querySelector('.logo-scroll');
 
-let isDown = false;
-let startX;
-let scrollLeft;
+if (slider) {
+  let isDown = false;
+  let startX;
+  let scrollLeft;
 
-slider.addEventListener('mousedown', (e) => {
-  isDown = true;
-  slider.classList.add('active');
-  startX = e.pageX - slider.offsetLeft;
-  scrollLeft = slider.scrollLeft;
-});
-
-slider.addEventListener('mouseleave', () => {
-  isDown = false;
-});
-
-slider.addEventListener('mouseup', () => {
-  isDown = false;
-});
-
-slider.addEventListener('mousemove', (e) => {
-  if(!isDown) return;
-  e.preventDefault();
-  const x = e.pageX - slider.offsetLeft;
-  const walk = (x - startX) * 2;
-  slider.scrollLeft = scrollLeft - walk;
-});
+  slider.addEventListener('mousedown', (e) => {
+    isDown = true;
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+  });
+  slider.addEventListener('mouseleave', () => { isDown = false; });
+  slider.addEventListener('mouseup', () => { isDown = false; });
+  slider.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    slider.scrollLeft = scrollLeft - (x - startX) * 2;
+  });
+}
 </script>
 <script>
-document.getElementById("demoForm").addEventListener("submit", function(e) {
+const demoForm = document.getElementById("demoForm");
+if (demoForm) demoForm.addEventListener("submit", function(e) {
   e.preventDefault();
 
   const name = document.getElementById("name").value;
