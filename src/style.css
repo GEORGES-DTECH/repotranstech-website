@@ -210,6 +210,20 @@ main > section.py-4 {
 .hero img {
   max-width: 100%;
   height: auto;
+  border: 1px solid rgba(23, 55, 97, 0.12);
+}
+@media (min-width: 992px) {
+  .hero .row.align-items-center {
+    align-items: stretch !important;
+  }
+  .hero .row.align-items-center > div:last-child {
+    display: flex;
+  }
+  .hero .row.align-items-center > div:last-child img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 .hero--centered {
   padding: 4.4rem 0 3.8rem;
@@ -838,34 +852,6 @@ footer a:hover {
   .pricing-card-popular {
     transform: none;
   }
-  .pricing-plans-viewport {
-    margin-right: -0.75rem;
-    margin-left: -0.75rem;
-    padding: 0 0.75rem 1rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--rt-blue) #e7edf6;
-  }
-  .pricing-plans-track {
-    flex-wrap: nowrap;
-    justify-content: flex-start !important;
-    margin-right: -0.75rem;
-    margin-left: -0.75rem;
-  }
-  .pricing-plans-track > .pricing-plan {
-    flex: 0 0 88%;
-    max-width: 88%;
-    scroll-snap-align: start;
-  }
-  .pricing-plans-viewport::-webkit-scrollbar {
-    height: 6px;
-  }
-  .pricing-plans-viewport::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: var(--rt-blue);
-  }
 }
 @media (max-width: 575.98px) {
   main > section.py-5,
@@ -922,4 +908,16 @@ footer a:hover {
   color: #52647b;
   font-size: 0.98rem;
   line-height: 1.7;
+}
+
+.pricing-comparison-table tbody th[scope="row"] {
+  font-weight: 500;
+}
+
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  color: var(--bs-secondary);
 }
