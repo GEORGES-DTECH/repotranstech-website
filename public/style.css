@@ -32,10 +32,11 @@ html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--rt-blue) #e7edf6;
+  overflow-x: clip;
 }
 body {
   padding-top: 76px;
-  overflow-x: hidden;
+  overflow-x: clip;
   color: var(--rt-ink);
   font-family: "DM Sans", system-ui, sans-serif;
   font-size: 16px;
@@ -662,6 +663,12 @@ section > .container > .text-center > p {
 .pricing-card-popular .popular-label {
   display: none;
 }
+.pricing-plans-viewport {
+  min-width: 0;
+}
+.pricing-plan {
+  min-width: 0;
+}
 
 /* Logo strip, video, FAQs and editorial pages */
 .logo-scroll {
@@ -830,6 +837,34 @@ footer a:hover {
   }
   .pricing-card-popular {
     transform: none;
+  }
+  .pricing-plans-viewport {
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+    padding: 0 0.75rem 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rt-blue) #e7edf6;
+  }
+  .pricing-plans-track {
+    flex-wrap: nowrap;
+    justify-content: flex-start !important;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+  }
+  .pricing-plans-track > .pricing-plan {
+    flex: 0 0 88%;
+    max-width: 88%;
+    scroll-snap-align: start;
+  }
+  .pricing-plans-viewport::-webkit-scrollbar {
+    height: 6px;
+  }
+  .pricing-plans-viewport::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--rt-blue);
   }
 }
 @media (max-width: 575.98px) {
